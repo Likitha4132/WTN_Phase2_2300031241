@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#133b39">
+  <title>BusRise — Bus ticket reservation</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="nav-shell">
+      <button class="brand" data-action="home" aria-label="BusRise home"><span class="brand-mark" aria-hidden="true">B<span></span></span><span>Bus<span class="brand-accent">Rise</span><small>TRAVEL SIMPLIFIED</small></span></button>
+      <nav aria-label="Main navigation" id="nav-links"></nav>
+      <div id="account-action"></div>
+    </div>
+  </header>
+  <main id="app" tabindex="-1"></main>
+  <footer class="footer"><span>BusRise &nbsp;·&nbsp; Online Bus Ticket Reservation System</span><span>Academic project · Simulated payments</span></footer>
+  <dialog id="dialog" aria-labelledby="dialog-title"><div id="dialog-content"></div></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

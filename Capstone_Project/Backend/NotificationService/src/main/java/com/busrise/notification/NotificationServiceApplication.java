@@ -1,0 +1,7 @@
+package com.busrise.notification;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+@SpringBootApplication(scanBasePackages={"com.busrise.notification","com.busrise.common"})
+public class NotificationServiceApplication {
+    public static void main(String[] args) { SpringApplication.run(NotificationServiceApplication.class, args); }
+}
