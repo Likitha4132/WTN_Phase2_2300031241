@@ -1,1 +1,0 @@
-2 isolated test(s) passed; Kafka publish/consume unit tests with mocked KafkaTemplate/repository; broker not run

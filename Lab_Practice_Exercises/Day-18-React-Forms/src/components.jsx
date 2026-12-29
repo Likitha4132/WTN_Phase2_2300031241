@@ -1,7 +1,0 @@
-import React from 'react';
- export function Header({day}){return <header><div><strong>Student Management</strong><div><small>WTN Phase 2 · 2300031241</small></div></div><small>{day}</small></header>}
- export function Footer(){return <footer>Wipro TalentNext · React JS Lab Practice</footer>}
- export function StudentCard({studentId,studentName,department,marks,onSelect}){return <article className="card"><div className="row"><span className="badge">{department}</span><span className="muted">ID {studentId}</span></div><h3>{studentName}</h3><div className="score">{marks} / 100</div>{onSelect&&<button onClick={()=>onSelect(studentId)}>View details</button>}</article>}
- export function StudentList({students,onSelect}){return <div className="grid">{students.map(s=><StudentCard key={s.studentId} {...s} onSelect={onSelect}/>)}</div>}
- export function StudentDetails({student}){return student?<section><h2>{student.studentName}</h2><p>{student.department} · {student.email}</p><strong>Marks: {student.marks}</strong></section>:<section>Select a student to view details.</section>}
- export function Layout({title,subtitle,children}){return <><Header day={title}/><main><h1>{title}</h1><p className="sub">{subtitle}</p>{children}</main><Footer/></>}

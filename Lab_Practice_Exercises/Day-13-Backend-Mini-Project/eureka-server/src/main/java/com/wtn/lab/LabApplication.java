@@ -1,3 +1,0 @@
-package com.wtn.lab;
-import org.springframework.boot.SpringApplication;import org.springframework.boot.autoconfigure.SpringBootApplication;import org.springframework.cloud.netflix.eureka.server.EnableEurekaServer;
- @SpringBootApplication @EnableEurekaServer public class LabApplication{public static void main(String[] args){SpringApplication.run(LabApplication.class,args);}}

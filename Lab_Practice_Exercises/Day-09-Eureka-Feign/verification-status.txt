@@ -1,1 +1,0 @@
-1 isolated test(s) passed; Mocked Feign client delegation; Eureka registration not run
