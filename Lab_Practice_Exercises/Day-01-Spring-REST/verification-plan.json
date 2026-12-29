@@ -1,0 +1,60 @@
+[
+  {
+    "name": "Create student",
+    "method": "POST",
+    "path": "/students",
+    "body": {
+      "studentName": "Ananya Rao",
+      "department": "ECE",
+      "email": "ananya@example.test",
+      "marks": 85
+    },
+    "status": 201,
+    "store": "studentId"
+  },
+  {
+    "name": "List students",
+    "method": "GET",
+    "path": "/students",
+    "body": null,
+    "status": 200,
+    "store": null
+  },
+  {
+    "name": "Get student by ID",
+    "method": "GET",
+    "path": "/students/{{studentId}}",
+    "body": null,
+    "status": 200,
+    "store": null
+  },
+  {
+    "name": "Update student",
+    "method": "PUT",
+    "path": "/students/{{studentId}}",
+    "body": {
+      "studentName": "Ananya Rao",
+      "department": "ECE",
+      "email": "ananya@example.test",
+      "marks": 90
+    },
+    "status": 200,
+    "store": null
+  },
+  {
+    "name": "Delete student",
+    "method": "DELETE",
+    "path": "/students/{{studentId}}",
+    "body": null,
+    "status": 204,
+    "store": null
+  },
+  {
+    "name": "Student not found",
+    "method": "GET",
+    "path": "/students/{{studentId}}",
+    "body": null,
+    "status": 404,
+    "store": null
+  }
+]

@@ -1,0 +1,12 @@
+[
+  {
+    "studentId": 1,
+    "studentName": "Ananya Rao",
+    "department": "ECE"
+  },
+  {
+    "studentId": 2,
+    "studentName": "Ravi Kumar",
+    "department": "CSE"
+  }
+]

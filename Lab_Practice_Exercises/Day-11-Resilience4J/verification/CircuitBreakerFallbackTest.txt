@@ -1,0 +1,29 @@
+
+Thanks for using JUnit! Support its development at https://junit.org/sponsoring
+
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+CLOSED: successful controller call
+OPEN: fallback returned after simulated failures
+HALF_OPEN: trial call permitted
+CLOSED: recovered
+╷
+├─ JUnit Platform Suite ✔
+├─ JUnit Jupiter ✔
+│  └─ CircuitBreakerFallbackTest ✔
+│     └─ failureFallbackAndRecovery() 12026 ms ✔
+└─ JUnit Vintage ✔
+
+Test run finished after 12312 ms
+[         4 containers found      ]
+[         0 containers skipped    ]
+[         4 containers started    ]
+[         0 containers aborted    ]
+[         4 containers successful ]
+[         0 containers failed     ]
+[         1 tests found           ]
+[         0 tests skipped         ]
+[         1 tests started         ]
+[         0 tests aborted         ]
+[         1 tests successful      ]
+[         0 tests failed          ]
+

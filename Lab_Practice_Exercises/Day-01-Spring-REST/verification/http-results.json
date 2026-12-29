@@ -1,0 +1,116 @@
+{
+  "dateUtc": "2026-12-29T07:24:42.825808+00:00",
+  "evidenceType": "Actual HTTP responses; PNGs are rendered transcripts, not Postman/browser screenshots",
+  "database": "in-memory service",
+  "results": [
+    {
+      "name": "Create student",
+      "method": "POST",
+      "url": "http://127.0.0.1:18081/students",
+      "request": {
+        "studentName": "Ananya Rao",
+        "department": "ECE",
+        "email": "ananya@example.test",
+        "marks": 85
+      },
+      "expected": 201,
+      "status": 201,
+      "response": {
+        "studentId": 1,
+        "studentName": "Ananya Rao",
+        "department": "ECE",
+        "email": "ananya@example.test",
+        "marks": 85
+      },
+      "durationMs": 108,
+      "passed": true
+    },
+    {
+      "name": "List students",
+      "method": "GET",
+      "url": "http://127.0.0.1:18081/students",
+      "request": null,
+      "expected": 200,
+      "status": 200,
+      "response": [
+        {
+          "studentId": 1,
+          "studentName": "Ananya Rao",
+          "department": "ECE",
+          "email": "ananya@example.test",
+          "marks": 85
+        }
+      ],
+      "durationMs": 30,
+      "passed": true
+    },
+    {
+      "name": "Get student by ID",
+      "method": "GET",
+      "url": "http://127.0.0.1:18081/students/1",
+      "request": null,
+      "expected": 200,
+      "status": 200,
+      "response": {
+        "studentId": 1,
+        "studentName": "Ananya Rao",
+        "department": "ECE",
+        "email": "ananya@example.test",
+        "marks": 85
+      },
+      "durationMs": 7,
+      "passed": true
+    },
+    {
+      "name": "Update student",
+      "method": "PUT",
+      "url": "http://127.0.0.1:18081/students/1",
+      "request": {
+        "studentName": "Ananya Rao",
+        "department": "ECE",
+        "email": "ananya@example.test",
+        "marks": 90
+      },
+      "expected": 200,
+      "status": 200,
+      "response": {
+        "studentId": 1,
+        "studentName": "Ananya Rao",
+        "department": "ECE",
+        "email": "ananya@example.test",
+        "marks": 90
+      },
+      "durationMs": 15,
+      "passed": true
+    },
+    {
+      "name": "Delete student",
+      "method": "DELETE",
+      "url": "http://127.0.0.1:18081/students/1",
+      "request": null,
+      "expected": 204,
+      "status": 204,
+      "response": null,
+      "durationMs": 49,
+      "passed": true
+    },
+    {
+      "name": "Student not found",
+      "method": "GET",
+      "url": "http://127.0.0.1:18081/students/1",
+      "request": null,
+      "expected": 404,
+      "status": 404,
+      "response": {
+        "timestamp": "2026-12-29T07:24:42.763+00:00",
+        "status": 404,
+        "error": "Not Found",
+        "path": "/students/1"
+      },
+      "durationMs": 95,
+      "passed": true
+    }
+  ],
+  "passed": 6,
+  "total": 6
+}

@@ -1,0 +1,231 @@
+{
+  "dateUtc": "2026-12-29T07:26:14.567048+00:00",
+  "evidenceType": "Actual HTTP responses; PNGs are rendered transcripts, not Postman/browser screenshots",
+  "database": "H2 demo, independent services",
+  "results": [
+    {
+      "name": "Create students",
+      "method": "POST",
+      "url": "http://localhost:8081/api/students",
+      "request": {
+        "studentName": "Ananya Rao",
+        "department": "ECE",
+        "email": "ananya@example.test",
+        "marks": 85
+      },
+      "expected": 201,
+      "status": 201,
+      "response": {
+        "id": 1,
+        "studentName": "Ananya Rao",
+        "department": "ECE",
+        "email": "ananya@example.test",
+        "marks": 85
+      },
+      "durationMs": 167,
+      "passed": true
+    },
+    {
+      "name": "List students",
+      "method": "GET",
+      "url": "http://localhost:8081/api/students",
+      "request": null,
+      "expected": 200,
+      "status": 200,
+      "response": [
+        {
+          "id": 1,
+          "studentName": "Ananya Rao",
+          "department": "ECE",
+          "email": "ananya@example.test",
+          "marks": 85
+        }
+      ],
+      "durationMs": 13,
+      "passed": true
+    },
+    {
+      "name": "Find students",
+      "method": "GET",
+      "url": "http://localhost:8081/api/students/1",
+      "request": null,
+      "expected": 200,
+      "status": 200,
+      "response": {
+        "id": 1,
+        "studentName": "Ananya Rao",
+        "department": "ECE",
+        "email": "ananya@example.test",
+        "marks": 85
+      },
+      "durationMs": 96,
+      "passed": true
+    },
+    {
+      "name": "Update students",
+      "method": "PUT",
+      "url": "http://localhost:8081/api/students/1",
+      "request": {
+        "studentName": "Ananya Rao",
+        "department": "ECE",
+        "email": "ananya@example.test",
+        "marks": 85
+      },
+      "expected": 200,
+      "status": 200,
+      "response": {
+        "id": 1,
+        "studentName": "Ananya Rao",
+        "department": "ECE",
+        "email": "ananya@example.test",
+        "marks": 85
+      },
+      "durationMs": 27,
+      "passed": true
+    },
+    {
+      "name": "Create courses",
+      "method": "POST",
+      "url": "http://localhost:8082/api/courses",
+      "request": {
+        "courseName": "Embedded Systems",
+        "credits": 4
+      },
+      "expected": 201,
+      "status": 201,
+      "response": {
+        "id": 1,
+        "courseName": "Embedded Systems",
+        "credits": 4
+      },
+      "durationMs": 221,
+      "passed": true
+    },
+    {
+      "name": "List courses",
+      "method": "GET",
+      "url": "http://localhost:8082/api/courses",
+      "request": null,
+      "expected": 200,
+      "status": 200,
+      "response": [
+        {
+          "id": 1,
+          "courseName": "Embedded Systems",
+          "credits": 4
+        }
+      ],
+      "durationMs": 43,
+      "passed": true
+    },
+    {
+      "name": "Find courses",
+      "method": "GET",
+      "url": "http://localhost:8082/api/courses/1",
+      "request": null,
+      "expected": 200,
+      "status": 200,
+      "response": {
+        "id": 1,
+        "courseName": "Embedded Systems",
+        "credits": 4
+      },
+      "durationMs": 89,
+      "passed": true
+    },
+    {
+      "name": "Update courses",
+      "method": "PUT",
+      "url": "http://localhost:8082/api/courses/1",
+      "request": {
+        "courseName": "Embedded Systems",
+        "credits": 4
+      },
+      "expected": 200,
+      "status": 200,
+      "response": {
+        "id": 1,
+        "courseName": "Embedded Systems",
+        "credits": 4
+      },
+      "durationMs": 57,
+      "passed": true
+    },
+    {
+      "name": "Create marks",
+      "method": "POST",
+      "url": "http://localhost:8083/api/marks",
+      "request": {
+        "studentId": "1",
+        "courseId": "1",
+        "marks": 90
+      },
+      "expected": 201,
+      "status": 201,
+      "response": {
+        "id": 1,
+        "studentId": 1,
+        "courseId": 1,
+        "marks": 90
+      },
+      "durationMs": 510,
+      "passed": true
+    },
+    {
+      "name": "List marks",
+      "method": "GET",
+      "url": "http://localhost:8083/api/marks",
+      "request": null,
+      "expected": 200,
+      "status": 200,
+      "response": [
+        {
+          "id": 1,
+          "studentId": 1,
+          "courseId": 1,
+          "marks": 90
+        }
+      ],
+      "durationMs": 31,
+      "passed": true
+    },
+    {
+      "name": "Find marks",
+      "method": "GET",
+      "url": "http://localhost:8083/api/marks/1",
+      "request": null,
+      "expected": 200,
+      "status": 200,
+      "response": {
+        "id": 1,
+        "studentId": 1,
+        "courseId": 1,
+        "marks": 90
+      },
+      "durationMs": 18,
+      "passed": true
+    },
+    {
+      "name": "Update marks",
+      "method": "PUT",
+      "url": "http://localhost:8083/api/marks/1",
+      "request": {
+        "studentId": "1",
+        "courseId": "1",
+        "marks": 90
+      },
+      "expected": 200,
+      "status": 200,
+      "response": {
+        "id": 1,
+        "studentId": 1,
+        "courseId": 1,
+        "marks": 90
+      },
+      "durationMs": 59,
+      "passed": true
+    }
+  ],
+  "passed": 12,
+  "total": 12
+}

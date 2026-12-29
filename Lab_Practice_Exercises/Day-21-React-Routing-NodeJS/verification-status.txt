@@ -1,0 +1,1 @@
+Source syntax checked; frontend build/browser screenshots require local npm dependencies; Node HTTP + stream endpoints verified
