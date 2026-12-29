@@ -1,0 +1,3 @@
+import React from 'react';import {Layout} from './components';import {students} from './data';
+ function Welcome({student}){return <section><h2>Welcome, {student.studentName}</h2><p>Student ID: {student.studentId}</p><p>Department: {student.department}</p><p className="score">Marks: {student.marks}</p><span className="badge">React + Vite is running</span></section>}
+ export default function App(){return <Layout title="Welcome to React" subtitle="A Welcome component using JSX and student information."><Welcome student={students[0]}/><section><h2>Project structure</h2><p>package.json · src/App.jsx · src/main.jsx · public/</p></section></Layout>}

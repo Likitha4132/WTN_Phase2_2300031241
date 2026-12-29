@@ -1,0 +1,28 @@
+# Day 08 — Microservices
+ Roll number 2300031241
+
+ Independent Spring Boot applications: student-service (8081), course-service (8082), marks-service (8083).
+
+## Configure and start
+Use JDK 17 or 21. Run database/setup.sql in local MySQL. Set DB_USERNAME and DB_PASSWORD in each Command Prompt; never commit passwords. Build all modules:
+```cmd
+mvnw.cmd clean package
+```
+Run each module in a separate terminal from this day folder, in this order:
+
+```cmd
+java -jar course-service\target\course-service-1.0.0.jar
+```
+
+```cmd
+java -jar marks-service\target\marks-service-1.0.0.jar
+```
+
+```cmd
+java -jar student-service\target\student-service-1.0.0.jar
+```
+
+For a disposable H2 demo, set SPRING_PROFILES_ACTIVE=demo for database-backed services. Demo mode does not verify MySQL. Use a fresh local DB or different sample emails on repeated runs. Do not run multiple lab days simultaneously because ports are reused.
+
+## API testing
+Import requests.postman_collection.json and run in order. It stores generated IDs. View expected statuses in the collection. Capture genuine outputs locally where external service infrastructure is required.

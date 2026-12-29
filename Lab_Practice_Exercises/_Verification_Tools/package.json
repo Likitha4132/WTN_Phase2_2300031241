@@ -1,0 +1,8 @@
+{
+  "name": "wtn-lab-evidence-tools",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": { "playwright": "1.53.1" },
+  "scripts": { "capture": "node capture-frontends.mjs" }
+}

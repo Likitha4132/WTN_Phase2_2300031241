@@ -1,0 +1,2 @@
+import React,{useState} from 'react';import {Layout,StudentList,StudentDetails} from './components';import {students} from './data';
+ export default function App(){let [id,setId]=useState(1);return <Layout title="Student components" subtitle="Five records composed using Header, Footer, StudentList, StudentCard and StudentDetails."><StudentList students={students} onSelect={setId}/><StudentDetails student={students.find(s=>s.studentId===id)}/></Layout>}

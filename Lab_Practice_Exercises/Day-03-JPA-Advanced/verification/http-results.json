@@ -1,0 +1,520 @@
+{
+  "dateUtc": "2026-12-29T07:25:00.126040+00:00",
+  "evidenceType": "Actual HTTP responses; PNGs are rendered transcripts, not Postman/browser screenshots",
+  "database": "H2 demo",
+  "results": [
+    {
+      "name": "Create student",
+      "method": "POST",
+      "url": "http://127.0.0.1:18083/students",
+      "request": {
+        "studentName": "Ananya Rao",
+        "department": "ECE",
+        "email": "ananya@example.test",
+        "marks": 85
+      },
+      "expected": 201,
+      "status": 201,
+      "response": {
+        "studentId": 1,
+        "studentName": "Ananya Rao",
+        "department": "ECE",
+        "email": "ananya@example.test",
+        "marks": 85,
+        "address": null,
+        "departmentInfo": null,
+        "courses": []
+      },
+      "durationMs": 228,
+      "passed": true
+    },
+    {
+      "name": "List students",
+      "method": "GET",
+      "url": "http://127.0.0.1:18083/students",
+      "request": null,
+      "expected": 200,
+      "status": 200,
+      "response": [
+        {
+          "studentId": 1,
+          "studentName": "Ananya Rao",
+          "department": "ECE",
+          "email": "ananya@example.test",
+          "marks": 85,
+          "address": null,
+          "departmentInfo": null,
+          "courses": []
+        }
+      ],
+      "durationMs": 23,
+      "passed": true
+    },
+    {
+      "name": "Get student by ID",
+      "method": "GET",
+      "url": "http://127.0.0.1:18083/students/1",
+      "request": null,
+      "expected": 200,
+      "status": 200,
+      "response": {
+        "studentId": 1,
+        "studentName": "Ananya Rao",
+        "department": "ECE",
+        "email": "ananya@example.test",
+        "marks": 85,
+        "address": null,
+        "departmentInfo": null,
+        "courses": []
+      },
+      "durationMs": 29,
+      "passed": true
+    },
+    {
+      "name": "Update student",
+      "method": "PUT",
+      "url": "http://127.0.0.1:18083/students/1",
+      "request": {
+        "studentName": "Ananya Rao",
+        "department": "ECE",
+        "email": "ananya@example.test",
+        "marks": 90
+      },
+      "expected": 200,
+      "status": 200,
+      "response": {
+        "studentId": 1,
+        "studentName": "Ananya Rao",
+        "department": "ECE",
+        "email": "ananya@example.test",
+        "marks": 90,
+        "address": null,
+        "departmentInfo": null,
+        "courses": []
+      },
+      "durationMs": 34,
+      "passed": true
+    },
+    {
+      "name": "Create second student",
+      "method": "POST",
+      "url": "http://127.0.0.1:18083/students",
+      "request": {
+        "studentName": "Ravi Kumar",
+        "department": "CSE",
+        "email": "ravi@example.test",
+        "marks": 92
+      },
+      "expected": 201,
+      "status": 201,
+      "response": {
+        "studentId": 2,
+        "studentName": "Ravi Kumar",
+        "department": "CSE",
+        "email": "ravi@example.test",
+        "marks": 92,
+        "address": null,
+        "departmentInfo": null,
+        "courses": []
+      },
+      "durationMs": 11,
+      "passed": true
+    },
+    {
+      "name": "Create third student",
+      "method": "POST",
+      "url": "http://127.0.0.1:18083/students",
+      "request": {
+        "studentName": "Meera Das",
+        "department": "ECE",
+        "email": "meera@example.test",
+        "marks": 70
+      },
+      "expected": 201,
+      "status": 201,
+      "response": {
+        "studentId": 3,
+        "studentName": "Meera Das",
+        "department": "ECE",
+        "email": "meera@example.test",
+        "marks": 70,
+        "address": null,
+        "departmentInfo": null,
+        "courses": []
+      },
+      "durationMs": 10,
+      "passed": true
+    },
+    {
+      "name": "Filter department",
+      "method": "GET",
+      "url": "http://127.0.0.1:18083/students/department/ECE",
+      "request": null,
+      "expected": 200,
+      "status": 200,
+      "response": [
+        {
+          "studentId": 1,
+          "studentName": "Ananya Rao",
+          "department": "ECE",
+          "email": "ananya@example.test",
+          "marks": 90,
+          "address": null,
+          "departmentInfo": null,
+          "courses": []
+        },
+        {
+          "studentId": 3,
+          "studentName": "Meera Das",
+          "department": "ECE",
+          "email": "meera@example.test",
+          "marks": 70,
+          "address": null,
+          "departmentInfo": null,
+          "courses": []
+        }
+      ],
+      "durationMs": 236,
+      "passed": true
+    },
+    {
+      "name": "Find by name",
+      "method": "GET",
+      "url": "http://127.0.0.1:18083/students/name/Ananya%20Rao",
+      "request": null,
+      "expected": 200,
+      "status": 200,
+      "response": [
+        {
+          "studentId": 1,
+          "studentName": "Ananya Rao",
+          "department": "ECE",
+          "email": "ananya@example.test",
+          "marks": 90,
+          "address": null,
+          "departmentInfo": null,
+          "courses": []
+        }
+      ],
+      "durationMs": 11,
+      "passed": true
+    },
+    {
+      "name": "Find marks greater than 80",
+      "method": "GET",
+      "url": "http://127.0.0.1:18083/students/marks/greater-than/80",
+      "request": null,
+      "expected": 200,
+      "status": 200,
+      "response": [
+        {
+          "studentId": 1,
+          "studentName": "Ananya Rao",
+          "department": "ECE",
+          "email": "ananya@example.test",
+          "marks": 90,
+          "address": null,
+          "departmentInfo": null,
+          "courses": []
+        },
+        {
+          "studentId": 2,
+          "studentName": "Ravi Kumar",
+          "department": "CSE",
+          "email": "ravi@example.test",
+          "marks": 92,
+          "address": null,
+          "departmentInfo": null,
+          "courses": []
+        }
+      ],
+      "durationMs": 43,
+      "passed": true
+    },
+    {
+      "name": "Sort and paginate by student name",
+      "method": "GET",
+      "url": "http://127.0.0.1:18083/students/page?page=0&size=2&sort=studentName&direction=asc",
+      "request": null,
+      "expected": 200,
+      "status": 200,
+      "response": {
+        "content": [
+          {
+            "studentId": 1,
+            "studentName": "Ananya Rao",
+            "department": "ECE",
+            "email": "ananya@example.test",
+            "marks": 90,
+            "address": null,
+            "departmentInfo": null,
+            "courses": []
+          },
+          {
+            "studentId": 3,
+            "studentName": "Meera Das",
+            "department": "ECE",
+            "email": "meera@example.test",
+            "marks": 70,
+            "address": null,
+            "departmentInfo": null,
+            "courses": []
+          }
+        ],
+        "pageable": {
+          "pageNumber": 0,
+          "pageSize": 2,
+          "sort": {
+            "sorted": true,
+            "empty": false,
+            "unsorted": false
+          },
+          "offset": 0,
+          "paged": true,
+          "unpaged": false
+        },
+        "totalElements": 3,
+        "totalPages": 2,
+        "last": false,
+        "size": 2,
+        "number": 0,
+        "sort": {
+          "sorted": true,
+          "empty": false,
+          "unsorted": false
+        },
+        "numberOfElements": 2,
+        "first": true,
+        "empty": false
+      },
+      "durationMs": 96,
+      "passed": true
+    },
+    {
+      "name": "Sort by marks descending",
+      "method": "GET",
+      "url": "http://127.0.0.1:18083/students/page?page=0&size=2&sort=marks&direction=desc",
+      "request": null,
+      "expected": 200,
+      "status": 200,
+      "response": {
+        "content": [
+          {
+            "studentId": 2,
+            "studentName": "Ravi Kumar",
+            "department": "CSE",
+            "email": "ravi@example.test",
+            "marks": 92,
+            "address": null,
+            "departmentInfo": null,
+            "courses": []
+          },
+          {
+            "studentId": 1,
+            "studentName": "Ananya Rao",
+            "department": "ECE",
+            "email": "ananya@example.test",
+            "marks": 90,
+            "address": null,
+            "departmentInfo": null,
+            "courses": []
+          }
+        ],
+        "pageable": {
+          "pageNumber": 0,
+          "pageSize": 2,
+          "sort": {
+            "sorted": true,
+            "empty": false,
+            "unsorted": false
+          },
+          "offset": 0,
+          "paged": true,
+          "unpaged": false
+        },
+        "totalElements": 3,
+        "totalPages": 2,
+        "last": false,
+        "size": 2,
+        "number": 0,
+        "sort": {
+          "sorted": true,
+          "empty": false,
+          "unsorted": false
+        },
+        "numberOfElements": 2,
+        "first": true,
+        "empty": false
+      },
+      "durationMs": 100,
+      "passed": true
+    },
+    {
+      "name": "JPQL qualified",
+      "method": "GET",
+      "url": "http://127.0.0.1:18083/students/qualified?department=ECE&minimum=80",
+      "request": null,
+      "expected": 200,
+      "status": 200,
+      "response": [
+        {
+          "studentId": 1,
+          "studentName": "Ananya Rao",
+          "department": "ECE",
+          "email": "ananya@example.test",
+          "marks": 90,
+          "address": null,
+          "departmentInfo": null,
+          "courses": []
+        }
+      ],
+      "durationMs": 32,
+      "passed": true
+    },
+    {
+      "name": "JPQL average",
+      "method": "GET",
+      "url": "http://127.0.0.1:18083/students/average?department=ECE",
+      "request": null,
+      "expected": 200,
+      "status": 200,
+      "response": {
+        "average": 80.0,
+        "department": "ECE"
+      },
+      "durationMs": 46,
+      "passed": true
+    },
+    {
+      "name": "Create department",
+      "method": "POST",
+      "url": "http://127.0.0.1:18083/departments",
+      "request": {
+        "name": "ECE"
+      },
+      "expected": 201,
+      "status": 201,
+      "response": {
+        "id": 1,
+        "name": "ECE",
+        "students": []
+      },
+      "durationMs": 24,
+      "passed": true
+    },
+    {
+      "name": "Create course",
+      "method": "POST",
+      "url": "http://127.0.0.1:18083/courses",
+      "request": {
+        "name": "Embedded Systems",
+        "credits": 4
+      },
+      "expected": 201,
+      "status": 201,
+      "response": {
+        "id": 1,
+        "name": "Embedded Systems",
+        "credits": 4
+      },
+      "durationMs": 14,
+      "passed": true
+    },
+    {
+      "name": "Link address department and course",
+      "method": "PUT",
+      "url": "http://127.0.0.1:18083/students/1/relationships",
+      "request": {
+        "departmentId": "1",
+        "courseIds": [
+          "1"
+        ],
+        "address": {
+          "street": "College Road",
+          "city": "Vijayawada"
+        }
+      },
+      "expected": 200,
+      "status": 200,
+      "response": {
+        "studentId": 1,
+        "studentName": "Ananya Rao",
+        "department": "ECE",
+        "email": "ananya@example.test",
+        "marks": 90,
+        "address": {
+          "id": 1,
+          "street": "College Road",
+          "city": "Vijayawada"
+        },
+        "departmentInfo": {
+          "id": 1,
+          "name": "ECE"
+        },
+        "courses": [
+          {
+            "id": 1,
+            "name": "Embedded Systems",
+            "credits": 4
+          }
+        ]
+      },
+      "durationMs": 66,
+      "passed": true
+    },
+    {
+      "name": "View department relationship",
+      "method": "GET",
+      "url": "http://127.0.0.1:18083/departments",
+      "request": null,
+      "expected": 200,
+      "status": 200,
+      "response": [
+        {
+          "id": 1,
+          "name": "ECE",
+          "students": [
+            {
+              "studentId": 1,
+              "studentName": "Ananya Rao",
+              "department": "ECE",
+              "email": "ananya@example.test",
+              "marks": 90
+            }
+          ]
+        }
+      ],
+      "durationMs": 35,
+      "passed": true
+    },
+    {
+      "name": "Delete student",
+      "method": "DELETE",
+      "url": "http://127.0.0.1:18083/students/1",
+      "request": null,
+      "expected": 204,
+      "status": 204,
+      "response": null,
+      "durationMs": 28,
+      "passed": true
+    },
+    {
+      "name": "Deleted student not found",
+      "method": "GET",
+      "url": "http://127.0.0.1:18083/students/1",
+      "request": null,
+      "expected": 404,
+      "status": 404,
+      "response": {
+        "timestamp": "2026-12-29T07:25:00.088+00:00",
+        "status": 404,
+        "error": "Not Found",
+        "path": "/students/1"
+      },
+      "durationMs": 41,
+      "passed": true
+    }
+  ],
+  "passed": 19,
+  "total": 19
+}

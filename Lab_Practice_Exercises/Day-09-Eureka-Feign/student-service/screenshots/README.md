@@ -1,0 +1,1 @@
+Only real captures belong here. Run the supplied requests against the running app, capture the HTTP request/status/response, and save the image here. Demo profile uses H2; capture MySQL Workbench separately when MySQL evidence is required.

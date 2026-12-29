@@ -1,0 +1,1 @@
+1 isolated test(s) passed; Real Resilience4J state transitions with simulated Course Service failure

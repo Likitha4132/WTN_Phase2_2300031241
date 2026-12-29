@@ -1,0 +1,12 @@
+package com.wtn.lab;
+import java.util.*;import org.springframework.http.*;import org.springframework.web.bind.annotation.*;
+ @RestController @RequestMapping("/students") @CrossOrigin(origins={"http://localhost:5173","http://localhost:4200"})
+ public class StudentController {
+ private final StudentService service;
+ public StudentController(StudentService service){this.service=service;}
+@GetMapping public List<Student> all(){return service.all();}
+@GetMapping("/{id}") public Student get(@PathVariable long id){return service.get(id);}
+@PostMapping @ResponseStatus(HttpStatus.CREATED) public Student create(@RequestBody Student student){return service.create(student);}
+@PutMapping("/{id}") public Student update(@PathVariable long id,@RequestBody Student student){return service.update(id,student);}
+@DeleteMapping("/{id}") @ResponseStatus(HttpStatus.NO_CONTENT) public void delete(@PathVariable long id){service.delete(id);}
+}

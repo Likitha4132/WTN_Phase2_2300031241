@@ -1,0 +1,7 @@
+import React,{useEffect,useState} from 'react';import {Layout,StudentList} from './components';import {students} from './data';
+ const courses=['Embedded Systems','Digital Design','Data Structures'];
+ function CourseList(){return <ul>{courses.map(c=><li key={c}>{c}</li>)}</ul>}
+ function withLogger(Component,label){return function Logged(props){useEffect(()=>{console.log(label+' mounted');props.onLog?.(label+' mounted');return()=>console.log(label+' unmounted')},[props.onLog]);return <Component {...props}/>}}
+ const LoggedStudents=withLogger(StudentList,'StudentList'),LoggedCourses=withLogger(CourseList,'CourseList');
+ function DataProvider({render}){const [selected,setSelected]=useState(students[0]);return render({selected,select:()=>setSelected(s=>students[(students.indexOf(s)+1)%students.length])})}
+ export default function App(){const [logs,setLogs]=useState([]);const onLog=React.useCallback(x=>setLogs(old=>[...old,x]),[]);return <Layout title="Higher order components & render props" subtitle="Normal components render UI; HOCs add behavior; render props share reusable state."><section><h2>Normal component</h2><CourseList/></section><section><h2>withLogger(StudentList) and withLogger(CourseList)</h2><LoggedStudents students={students.slice(0,2)} onLog={onLog}/><LoggedCourses onLog={onLog}/><pre className="output">{logs.join('\n')}</pre></section><section><h2>Render props</h2><DataProvider render={({selected,select})=><><p>{selected.studentName} — {selected.department}</p><button onClick={select}>Next student</button></>}/></section></Layout>}

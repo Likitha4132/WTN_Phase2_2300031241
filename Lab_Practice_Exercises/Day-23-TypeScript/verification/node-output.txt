@@ -1,0 +1,9 @@
+College: KL University Active: true
+Subjects: Java, SQL, Web
+ID | Name | Department | Marks | Result
+1 | Ananya Rao | ECE | 85 | Pass
+2 | Ravi Kumar | CSE | 92 | Pass
+3 | Meera Das | ECE | 31 | Fail
+Inheritance: Hello, Ananya Rao
+Total: 208 Average: 69.33
+Passed students: 2

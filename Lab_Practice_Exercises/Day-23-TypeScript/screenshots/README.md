@@ -1,0 +1,1 @@
+Capture the real terminal output after npm run build and npm start.
